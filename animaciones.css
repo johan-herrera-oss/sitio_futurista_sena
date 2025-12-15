@@ -1,0 +1,102 @@
+/* animaciones.css */
+
+/* Animación de entrada suave (fade-in) [cite: 485, 719] */
+.fade-in {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo para el mensaje de éxito (simulado) [cite: 492, 720] */
+.mensaje-enviado {
+    background-color: #022;
+    color: #00eaff;
+    border-left: 5px solid #0ff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    animation: slideIn 1s ease forwards;
+    box-shadow: 0 0 10px #0ff 44;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-50%); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Botón Holográfico (holo-btn) [cite: 258] */
+.holo-btn {
+    background: linear-gradient(120deg,#0ff,#00f,#0ff);
+    background-size: 200%;
+    animation: holoMove 2s infinite linear;
+}
+@keyframes holoMove {
+    to { background-position: 200%; }
+}
+
+/* Botón Glitch (glitch-btn) [cite: 268] */
+.glitch-btn {
+    position: relative;
+    background: #333;
+}
+.glitch-btn:hover {
+    animation: glitchBtn .4s infinite;
+}
+@keyframes glitchBtn {
+    33% { transform: translate(2px,-2px); }
+    66% { transform: translate(-2px,2px); }
+}
+
+
+/* cargador de linea de escaneo (para info1.html) */
+.loader-scan {
+    background: linear-gradient(180deg, #0ff 0%, transparent 100%);
+    background-size: 100% 20px; /* Tamaño de la línea de escaneo */
+    animation: scan 2s infinite linear;
+}
+@keyframes scan {
+    0% { background-position-y: 0%; }
+    100% { background-position-y: 100%; }
+}
+
+
+/* Energía Pulsante (para info2.html) */
+.energy-pulse {
+    animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: none; }
+    100% { transform: scale(1.03); box-shadow: 0 0 20px #ff00ff; /* Color de pulso */ }
+}
+
+
+/* HUD Digital (para form1.html) */
+.hud {
+    width: 250px;
+    height: 5px;
+    margin: 10px auto;
+    background: #0ff; /* Magenta Neón */
+    box-shadow: 0 0 15px #0ff;
+    animation: expandHud 2s infinite alternate;
+}
+@keyframes expandHud {
+    from { transform: scaleX(0.5); }
+    to { transform: scaleX(1); }
+}
+
+/* este es el panel del olograma = form1.*/
+.hologram-panel {
+    width: 100px;
+    height: 100px;
+    margin: 20px auto;
+    border: 2px solid #0ff;
+    background: radial-gradient(circle, #0ff 0%, transparent 70%);
+    animation: rotatePanel 5s infinite linear;
+    box-shadow: 0 0 20px #0ff;
+}
+@keyframes rotatePanel {
+    to { transform: rotateY(360deg); }
+}
